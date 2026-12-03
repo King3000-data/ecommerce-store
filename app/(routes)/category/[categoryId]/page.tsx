@@ -2,6 +2,8 @@ import getCategory from '@/actions/get-category';
 import getColors from '@/actions/get-colors';
 import getProducts from "@/actions/get-products";
 import getSizes from '@/actions/get-sizes';
+import { notFound } from 'next/navigation';
+
 import Billboard from '@/components/billboard';
 import Container from '@/components/ui/container';
 
@@ -15,19 +17,18 @@ import MobileFilters from './components/mobile-filters';
 export const revalidate = 0;
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     categoryId: string;
-  },
-  searchParams: {
-    colorId: string;
-    sizeId: string;
-  }
+  }>;
+  searchParams: Promise<{
+    colorId?: string;
+    sizeId?: string;
+  }>;
 }
 
-const CategoryPage: React.FC<CategoryPageProps> = async ({ 
-  params, 
-  searchParams
-}) => {
+const CategoryPage: React.FC<CategoryPageProps> = async props => {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const products = await getProducts({ 
     categoryId: params.categoryId,
     colorId: searchParams.colorId,
@@ -36,6 +37,10 @@ const CategoryPage: React.FC<CategoryPageProps> = async ({
   const sizes = await getSizes();
   const colors = await getColors();
   const category = await getCategory(params.categoryId);
+
+  if (!category) {
+    notFound();
+  }
 
   return (
     <div className="bg-white">

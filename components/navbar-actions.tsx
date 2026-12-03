@@ -1,18 +1,14 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import Button from "@/components/ui/button";
 import useCart from "@/hooks/use-cart";
+import { useMounted } from '@/hooks/use-mounted';
 
 const NavbarActions = () => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useMounted();
 
   const router = useRouter();
   const cart = useCart();

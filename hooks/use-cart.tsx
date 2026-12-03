@@ -3,7 +3,6 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from 'react-hot-toast';
 
 import { Product } from '@/types';
-import { AlertTriangle } from 'lucide-react';
 
 interface CartStore {
   items: Product[];

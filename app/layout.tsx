@@ -10,8 +10,8 @@ import './globals.css'
 const font = Urbanist({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Store',
-  description: 'Store - The place for all your purchases.',
+  title: 'Store | E-commerce demo',
+  description: 'A full-stack e-commerce storefront built with Next.js, powered by a headless admin API.',
 }
 
 export default function RootLayout({
