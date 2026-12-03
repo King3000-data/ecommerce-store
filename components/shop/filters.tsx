@@ -3,6 +3,7 @@
 import { Check } from 'lucide-react';
 
 import { priceRanges } from '@/components/shop/price-ranges';
+import { isOneSize } from '@/lib/catalog';
 import { useQueryParams } from '@/components/shop/use-query-params';
 import { cn } from '@/lib/utils';
 import type { Category, Color, Size } from '@/types';
@@ -25,8 +26,11 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </fieldset>
 );
 
-const Filters: React.FC<FiltersProps> = ({ categories, colors, sizes, counts, hideCategories }) => {
+const Filters: React.FC<FiltersProps> = ({ categories, colors: allColors, sizes: allSizes, counts, hideCategories }) => {
   const { get, set } = useQueryParams();
+  // Only offer options that match at least one product (or are already selected).
+  const colors = allColors.filter((c) => (counts.colors[c.id] ?? 0) > 0 || get('color') === c.id);
+  const sizes = allSizes.filter((s) => (counts.sizes[s.id] ?? 0) > 0 || get('size') === s.id);
   const toggle = (key: string, id: string) => set({ [key]: get(key) === id ? null : id });
   const min = get('min') ?? '';
   const max = get('max') ?? '';
@@ -102,11 +106,12 @@ const Filters: React.FC<FiltersProps> = ({ categories, colors, sizes, counts, hi
                   aria-pressed={active}
                   title={s.name}
                   className={cn(
-                    'h-10 rounded-xl border text-sm font-medium transition hover:border-foreground/40',
+                    'h-10 rounded-xl border px-2 text-sm font-medium transition hover:border-foreground/40',
+                    isOneSize({ size: s }) && 'col-span-2',
                     active && 'border-foreground bg-foreground text-background',
                   )}
                 >
-                  {s.value}
+                  {isOneSize({ size: s }) ? 'One size' : s.value}
                 </button>
               );
             })}

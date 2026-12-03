@@ -22,15 +22,21 @@ const HomePage = async () => {
     if (p.category?.id) acc[p.category.id] = (acc[p.category.id] ?? 0) + 1;
     return acc;
   }, {});
+  // Each tile shows one of its own products, so categories sharing a billboard still look different.
+  const covers: Record<string, string> = {};
+  for (const p of [...featured, ...products]) {
+    const url = p.images?.[0]?.url;
+    if (p.category?.id && url && !covers[p.category.id]) covers[p.category.id] = url;
+  }
   // Feature the category whose billboard differs from the hero, if there is one.
   const promo = categories.find((c) => c.billboard?.id && c.billboard.id !== billboard?.id) ?? categories[0];
 
   return (
     <>
-      <Hero billboard={billboard} spotlight={featured[0] ?? products[0]} productCount={products.length} />
+      <Hero billboard={billboard} spotlight={featured[0] ?? products[0]} />
       <Container className="space-y-24">
-        <CategoryTiles categories={categories} counts={counts} />
-        <ProductList eyebrow="Customer favourites" title="Bestsellers" items={featured.slice(0, 8)} viewAll={{ href: '/shop' }} />
+        <CategoryTiles categories={categories} counts={counts} covers={covers} />
+        <ProductList eyebrow="Hand-picked" title="Featured picks" items={featured.slice(0, 8)} viewAll={{ href: '/shop' }} />
         {promo && <PromoBanner category={promo} />}
         <ProductList eyebrow="Just landed" title="New arrivals" items={newest} viewAll={{ href: '/shop?sort=newest' }} />
         <ValueProps />

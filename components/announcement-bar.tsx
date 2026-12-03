@@ -1,9 +1,8 @@
 import { site } from '@/lib/site';
 
 const messages = [
-  'Portfolio demo store: no real orders are shipped',
+  'Portfolio demo store: everything works, but nothing ships and no money moves',
   `Try checkout with Stripe test card ${site.testCard}, any future date and any CVC`,
-  `Free shipping on orders over $${site.freeShippingThreshold}`,
   'Built with Next.js 16, React 19, Prisma, Postgres and Stripe',
 ];
 

@@ -8,7 +8,7 @@ import { priceRanges } from '@/components/shop/price-ranges';
 import { useQueryParams } from '@/components/shop/use-query-params';
 import Button from '@/components/ui/button';
 import Drawer from '@/components/ui/drawer';
-import { sortOptions } from '@/lib/catalog';
+import { isOneSize, sortOptions } from '@/lib/catalog';
 
 interface ToolbarProps extends FilterData {
   total: number;
@@ -28,7 +28,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ total, hideCategories, ...filterData 
   const color = filterData.colors.find((c) => c.id === get('color'));
   if (color) chips.push({ label: color.name, clear: { color: null } });
   const size = filterData.sizes.find((s) => s.id === get('size'));
-  if (size) chips.push({ label: `Size ${size.value}`, clear: { size: null } });
+  if (size) chips.push({ label: isOneSize({ size }) ? 'One size' : `Size ${size.value}`, clear: { size: null } });
   const range = priceRanges.find((r) => r.min === (get('min') ?? '') && r.max === (get('max') ?? ''));
   if (get('min') || get('max')) chips.push({ label: range?.label ?? 'Price', clear: { min: null, max: null } });
 
