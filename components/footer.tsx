@@ -23,7 +23,7 @@ const Footer = async () => {
     {
       title: 'About this demo',
       links: [
-        { href: site.links.admin, label: 'Admin dashboard', external: true },
+        { href: site.links.admin, label: 'Admin dashboard (demo)', external: true },
         { href: site.links.storeRepo, label: 'Storefront source', external: true },
         { href: site.links.adminRepo, label: 'Admin source', external: true },
         { href: site.links.portfolio, label: 'Developer portfolio', external: true },

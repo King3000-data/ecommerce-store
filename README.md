@@ -9,7 +9,7 @@ The customer-facing shop for the [multi-store e-commerce admin](https://github.c
 
 ## Features
 
-- **A designed storefront, "Waymark":** editorial homepage with hero, category tiles, bestsellers, new arrivals and a promo banner. Custom type pairing (Geist and Instrument Serif), subtle entrance animations, and **light and dark themes** that follow the system setting.
+- **A designed storefront, "Vantrel":** editorial homepage with hero, category tiles, bestsellers, new arrivals and a promo banner. Custom type pairing (Geist and Instrument Serif), subtle entrance animations, and **light and dark themes** that follow the system setting.
 - **Instant search (⌘K / Ctrl+K):** a keyboard-friendly command palette that searches products and categories as you type.
 - **Shop page with filters:** text search, category, colour, size and price range, plus five sort orders. Everything lives in the URL, so a filtered view can be shared or bookmarked. On phones the filters open in a slide-over.
 - **Product pages:** image gallery with hover zoom, swipe and thumbnails, quantity picker, wishlist, details accordions, related products, "recently viewed", a sticky add-to-bag bar on phones, and Product structured data for search engines.

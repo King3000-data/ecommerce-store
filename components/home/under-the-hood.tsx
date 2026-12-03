@@ -37,7 +37,7 @@ const UnderTheHood = () => (
       </div>
       <div className="flex flex-wrap gap-2 text-sm font-medium">
         {[
-          { href: site.links.admin, label: 'Open the admin' },
+          { href: site.links.admin, label: 'Open the admin demo' },
           { href: site.links.storeRepo, label: 'Store code' },
           { href: site.links.adminRepo, label: 'Admin code' },
         ].map((l) => (
