@@ -1,26 +1,21 @@
-import Link from "next/link";
-
-import Container from "@/components/ui/container";
-import MainNav from "@/components/main-nav";
-import getCategories from "@/actions/get-categories";
-import NavbarActions from "@/components/navbar-actions";
+import getCategories from '@/actions/get-categories';
+import getProducts from '@/actions/get-products';
+import SiteHeader, { type SearchItem } from '@/components/site-header';
 
 const Navbar = async () => {
-  const categories = await getCategories();
+  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
 
-  return ( 
-    <div className="border-b">
-      <Container>
-        <div className="relative px-4 sm:px-6 lg:px-8 flex h-16 items-center">
-          <Link href="/" className="ml-4 flex lg:ml-0 gap-x-2">
-            <p className="font-bold text-xl">STORE</p>
-          </Link>
-          <MainNav data={categories} />
-          <NavbarActions />
-        </div>
-      </Container>
-    </div>
-  );
+  // A small index for instant search in the header; product pages are fetched on demand.
+  const searchIndex: SearchItem[] = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    category: p.category?.name ?? '',
+    color: p.color?.name ?? '',
+    price: p.price,
+    image: p.images?.[0]?.url ?? '',
+  }));
+
+  return <SiteHeader categories={categories.map(({ id, name }) => ({ id, name }))} searchIndex={searchIndex} />;
 };
- 
+
 export default Navbar;

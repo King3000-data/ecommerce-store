@@ -1,80 +1,66 @@
-import getCategory from '@/actions/get-category';
-import getColors from '@/actions/get-colors';
-import getProducts from "@/actions/get-products";
-import getSizes from '@/actions/get-sizes';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
-import Billboard from '@/components/billboard';
+import getCategory from '@/actions/get-category';
+import getColors from '@/actions/get-colors';
+import getProducts from '@/actions/get-products';
+import getSizes from '@/actions/get-sizes';
+import { Breadcrumbs } from '@/components/page-header';
+import ShopView, { type ShopSearchParams } from '@/components/shop/shop-view';
 import Container from '@/components/ui/container';
-
-import ProductCard from '@/components/ui/product-card';
-import NoResults from '@/components/ui/no-results';
-
-
-import Filter from './components/filter';
-import MobileFilters from './components/mobile-filters';
 
 export const revalidate = 0;
 
 interface CategoryPageProps {
-  params: Promise<{
-    categoryId: string;
-  }>;
-  searchParams: Promise<{
-    colorId?: string;
-    sizeId?: string;
-  }>;
+  params: Promise<{ categoryId: string }>;
+  searchParams: Promise<ShopSearchParams>;
 }
 
-const CategoryPage: React.FC<CategoryPageProps> = async props => {
-  const searchParams = await props.searchParams;
-  const params = await props.params;
-  const products = await getProducts({ 
-    categoryId: params.categoryId,
-    colorId: searchParams.colorId,
-    sizeId: searchParams.sizeId,
-  });
-  const sizes = await getSizes();
-  const colors = await getColors();
-  const category = await getCategory(params.categoryId);
+export async function generateMetadata(props: CategoryPageProps): Promise<Metadata> {
+  const { categoryId } = await props.params;
+  const category = await getCategory(categoryId);
+  return category ? { title: category.name, description: `Shop ${category.name.toLowerCase()}.` } : {};
+}
 
-  if (!category) {
-    notFound();
-  }
+const CategoryPage = async (props: CategoryPageProps) => {
+  const [{ categoryId }, searchParams] = await Promise.all([props.params, props.searchParams]);
+  const [category, products, colors, sizes] = await Promise.all([
+    getCategory(categoryId),
+    getProducts({ categoryId }),
+    getColors(),
+    getSizes(),
+  ]);
+
+  if (!category) notFound();
 
   return (
-    <div className="bg-white">
-      <Container>
-        <Billboard 
-          data={category.billboard}
-        />
-        <div className="px-4 sm:px-6 lg:px-8 pb-24">
-          <div className="lg:grid lg:grid-cols-5 lg:gap-x-8">
-            <MobileFilters sizes={sizes} colors={colors} />
-            <div className="hidden lg:block">
-              <Filter
-                valueKey="sizeId" 
-                name="Sizes" 
-                data={sizes}
-              />
-              <Filter 
-                valueKey="colorId" 
-                name="Colors" 
-                data={colors}
-              />
-            </div>
-            <div className="mt-6 lg:col-span-4 lg:mt-0">
-              {products.length === 0 && <NoResults />}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {products.map((item) => (
-                  <ProductCard key={item.id} data={item} />
-                ))}
-              </div>
-            </div>
-          </div>
+    <Container>
+      <div className="py-6">
+        <Breadcrumbs items={[{ href: '/', label: 'Home' }, { href: '/shop', label: 'Shop' }, { label: category.name }]} />
+      </div>
+      <section className="relative isolate mb-12 flex min-h-[280px] items-end overflow-hidden rounded-[2rem] bg-muted p-8 sm:min-h-[360px] sm:p-12">
+        {category.billboard?.imageUrl && (
+          <Image src={category.billboard.imageUrl} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+        )}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-tr from-black/70 via-black/30 to-transparent" />
+        <div className="max-w-xl text-white animate-fade-up">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{category.billboard?.label}</p>
+          <h1 className="mt-2 font-display text-5xl sm:text-7xl">{category.name}</h1>
+          <p className="mt-2 text-white/80">
+            {products.length} {products.length === 1 ? 'product' : 'products'}
+          </p>
         </div>
-      </Container>
-    </div>
+      </section>
+      <ShopView
+        products={products}
+        categories={[{ id: category.id, name: category.name }]}
+        colors={colors}
+        sizes={sizes}
+        searchParams={searchParams}
+        categoryId={category.id}
+      />
+    </Container>
   );
 };
 

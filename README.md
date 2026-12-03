@@ -9,13 +9,16 @@ The customer-facing shop for the [multi-store e-commerce admin](https://github.c
 
 ## Features
 
-- **Server-rendered catalogue:** homepage hero and featured products, category pages with their own billboard, and product pages with related items.
-- **Filters by size and colour** kept in the URL, so a filtered page can be shared or bookmarked. On phones they open in a slide-over panel.
-- **Image gallery** with thumbnails, and a quick-view modal from any product card.
-- **Persistent cart** (Zustand with localStorage) with duplicate protection and toasts.
-- **Stripe Checkout:** the cart sends only product ids. The admin looks up prices in its database and creates the Stripe session, so prices can't be changed from the browser.
-- **Graceful empty states:** a missing product or category returns a 404, and a fresh store without a billboard still renders.
-- Responsive from phones to wide screens, built with Tailwind CSS 4 and Headless UI 2.
+- **A designed storefront, "Waymark":** editorial homepage with hero, category tiles, bestsellers, new arrivals and a promo banner. Custom type pairing (Geist and Instrument Serif), subtle entrance animations, and **light and dark themes** that follow the system setting.
+- **Instant search (⌘K / Ctrl+K):** a keyboard-friendly command palette that searches products and categories as you type.
+- **Shop page with filters:** text search, category, colour, size and price range, plus five sort orders. Everything lives in the URL, so a filtered view can be shared or bookmarked. On phones the filters open in a slide-over.
+- **Product pages:** image gallery with hover zoom, swipe and thumbnails, quantity picker, wishlist, details accordions, related products, "recently viewed", a sticky add-to-bag bar on phones, and Product structured data for search engines.
+- **Slide-out bag:** quantities, a free-shipping progress bar and order summary. The cart, wishlist and recently viewed items persist in the browser (Zustand).
+- **Stripe Checkout:** the bag sends only product ids and quantities. The admin looks up prices in its database and creates the Stripe session, so prices can't be changed from the browser. A confirmation screen greets the shopper on return.
+- **Resilient by default:** loading skeletons, empty states, a custom 404 and error page, and API calls that fall back to empty results instead of crashing.
+- **Accessible:** real links and buttons, labelled controls, focus rings, a skip link, and reduced-motion support.
+
+Branding, the test card note and the free-shipping threshold live in `lib/site.ts`.
 
 ## How it fits together
 
@@ -49,6 +52,6 @@ Import the repo and set `NEXT_PUBLIC_API_URL` to `https://<admin-domain>/api/<st
 
 ## Credits
 
-The original layout started from a popular full-stack Next.js course. The 2026 upgrade (Next.js 16, React 19, Tailwind 4, Headless UI 2), the bug fixes and CI are my own work.
+The original layout started from a popular full-stack Next.js course. The 2026 upgrade (Next.js 16, React 19, Tailwind 4, Headless UI 2), the redesign, search, filters, cart and wishlist features, the bug fixes and CI are my own work.
 
 **Jared King**: [portfolio](https://portfolio-jk-xi.vercel.app) · [LinkedIn](https://www.linkedin.com/in/jarednking/)
