@@ -1,47 +1,39 @@
-import { forwardRef } from "react";
+import { forwardRef } from 'react';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
-export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+const variants = {
+  primary: 'bg-foreground text-background hover:bg-foreground/85',
+  brand: 'bg-brand text-brand-foreground hover:bg-brand/90',
+  outline: 'border border-border bg-transparent text-foreground hover:bg-muted',
+  ghost: 'bg-transparent text-foreground hover:bg-muted',
+} as const;
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
-  className,
-  children,
-  disabled,
-  type = 'button',
-  ...props
-}, ref) => {
-  return (
-    <button
-      type={type}
-      className={cn(
-        `
-        w-auto 
-        rounded-full 
-        bg-black
-        border
-        border-transparent
-        px-5 
-        py-3 
-        disabled:cursor-not-allowed 
-        disabled:opacity-50
-        text-white
-        font-semibold
-        hover:opacity-75
-        transition
-      `,
-        disabled && 'opacity-75 cursor-not-allowed',
-        className
-      )}
-      disabled={disabled}
-      ref={ref}
-      {...props}
-    >
-      {children}
-    </button>
+const sizes = {
+  sm: 'h-9 px-4 text-sm',
+  md: 'h-11 px-6 text-sm',
+  lg: 'h-13 px-8 text-base',
+  icon: 'h-10 w-10',
+} as const;
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: keyof typeof variants;
+  size?: keyof typeof sizes;
+}
+
+export const buttonClasses = (variant: keyof typeof variants = 'primary', size: keyof typeof sizes = 'md') =>
+  cn(
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium transition duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+    variants[variant],
+    sizes[size],
   );
-});
 
-Button.displayName = "Button";
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = 'primary', size = 'md', type = 'button', ...props }, ref) => (
+    <button ref={ref} type={type} className={cn(buttonClasses(variant, size), className)} {...props} />
+  ),
+);
+
+Button.displayName = 'Button';
 
 export default Button;
