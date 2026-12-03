@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+
 import getProduct from '@/actions/get-product';
 import getProducts from '@/actions/get-products';
 import ProductList from '@/components/product-list'
@@ -8,22 +10,22 @@ import Info from '@/components/info';
 export const revalidate = 0;
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     productId: string;
-  },
+  }>;
 }
 
-const ProductPage: React.FC<ProductPageProps> = async ({ 
-  params
- }) => {
+const ProductPage: React.FC<ProductPageProps> = async props => {
+  const params = await props.params;
   const product = await getProduct(params.productId);
-  const suggestedProducts = await getProducts({ 
-    categoryId: product?.category?.id
-  });
 
   if (!product) {
-    return null;
+    notFound();
   }
+
+  const suggestedProducts = (await getProducts({
+    categoryId: product.category.id,
+  })).filter((item) => item.id !== product.id);
 
   return (
     <div className="bg-white">
