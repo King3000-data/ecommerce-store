@@ -62,12 +62,28 @@ export function applyCatalogQuery(products: Product[], query: CatalogQuery) {
   return [...filtered].sort(sorters[sort]);
 }
 
-/** A short, honest description built from the product's attributes (the schema has no description field). */
+/** "One size" products (bags, watches, mugs) shouldn't show a size picker or "size S" copy. */
+export function isOneSize(product: Pick<Product, 'size'>) {
+  const v = `${product.size?.name ?? ''} ${product.size?.value ?? ''}`.toLowerCase();
+  return !product.size || /one size|\bos\b|n\/a/.test(v);
+}
+
+export function sizeLabel(product: Pick<Product, 'size'>) {
+  if (isOneSize(product)) return 'One size';
+  return `${product.size.name} (${product.size.value})`;
+}
+
+const categoryCopy: Record<string, string> = {
+  shoes: 'Cushioned, grippy and broken-in from the first wear, so it handles city pavement and dirt paths alike.',
+  accessories: 'A small upgrade you will reach for every day: well made, easy to care for and built to outlast trends.',
+  outdoors: 'Light enough to bring every time and tough enough for weather that changes its mind.',
+};
+
+/** A short description built from the product's attributes (the schema has no description field). */
 export function describeProduct(product: Product) {
-  const category = product.category?.name?.toLowerCase() ?? 'collection';
+  const category = product.category?.name?.toLowerCase() ?? '';
   const color = product.color?.name?.toLowerCase();
-  const size = product.size?.name?.toLowerCase();
-  return `The ${product.name} is part of our ${category} range${color ? `, shown here in ${color}` : ''}${
-    size ? ` and cut in size ${size}` : ''
-  }. Built for everyday use, easy to care for, and backed by free returns within 30 days.`;
+  const lead = `The ${product.name}${color ? ` in ${color}` : ''}.`;
+  const body = categoryCopy[category] ?? 'Thoughtfully made for everyday use and easy to care for.';
+  return `${lead} ${body} Free returns within 30 days.`;
 }

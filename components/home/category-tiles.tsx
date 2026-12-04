@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -7,9 +7,11 @@ import type { Category } from '@/types';
 interface CategoryTilesProps {
   categories: Category[];
   counts: Record<string, number>;
+  /** A product photo per category, preferred over the category billboard. */
+  covers?: Record<string, string>;
 }
 
-const CategoryTiles: React.FC<CategoryTilesProps> = ({ categories, counts }) => {
+const CategoryTiles: React.FC<CategoryTilesProps> = ({ categories, counts, covers = {} }) => {
   if (categories.length === 0) return null;
 
   return (
@@ -28,9 +30,9 @@ const CategoryTiles: React.FC<CategoryTilesProps> = ({ categories, counts }) => 
             }`}
             style={{ animationDelay: `${i * 80}ms` }}
           >
-            {c.billboard?.imageUrl && (
+            {(covers[c.id] ?? c.billboard?.imageUrl) && (
               <Image
-                src={c.billboard.imageUrl}
+                src={covers[c.id] ?? c.billboard.imageUrl}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

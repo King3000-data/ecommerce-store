@@ -1,6 +1,6 @@
 'use client';
 
-import NextImage from 'next/image';
+import NextImage from '@/components/ui/safe-image';
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 

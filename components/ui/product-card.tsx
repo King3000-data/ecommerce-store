@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { Eye, Heart, Plus } from 'lucide-react';
 
@@ -58,7 +58,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ data, priority }) => {
         <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
           {data.isFeatured && (
             <span className="rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur">
-              Bestseller
+              Featured
             </span>
           )}
         </div>

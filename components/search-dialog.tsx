@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {

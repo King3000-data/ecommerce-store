@@ -11,7 +11,7 @@ import useCart from '@/hooks/use-cart';
 import { useMounted } from '@/hooks/use-mounted';
 import useUi from '@/hooks/use-ui';
 import useWishlist from '@/hooks/use-wishlist';
-import { describeProduct } from '@/lib/catalog';
+import { describeProduct, sizeLabel } from '@/lib/catalog';
 import { site } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types';
@@ -46,7 +46,7 @@ const Info: React.FC<InfoProps> = ({ data, compact, onAdded }) => {
             {data.category.name}
           </Link>
         )}
-        {data.isFeatured && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase">Bestseller</span>}
+        {data.isFeatured && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase">Featured</span>}
       </div>
       <h1 className={cn('mt-2 font-display leading-tight', compact ? 'text-3xl' : 'text-4xl sm:text-5xl')}>{data.name}</h1>
       <Price value={data.price} className="mt-3 text-2xl" />
@@ -63,9 +63,7 @@ const Info: React.FC<InfoProps> = ({ data, compact, onAdded }) => {
         </div>
         <div className="rounded-2xl border bg-card p-4">
           <dt className="text-xs uppercase tracking-wider text-muted-foreground">Size</dt>
-          <dd className="mt-1 font-medium">
-            {data.size?.name} <span className="text-muted-foreground">({data.size?.value})</span>
-          </dd>
+          <dd className="mt-1 font-medium">{sizeLabel(data)}</dd>
         </div>
       </dl>
 
@@ -97,7 +95,7 @@ const Info: React.FC<InfoProps> = ({ data, compact, onAdded }) => {
             {[
               {
                 title: 'Details',
-                body: `${data.name} · ${data.category?.name} · ${data.color?.name} · Size ${data.size?.name}. Product data is managed in the admin dashboard and served to this store through its REST API.`,
+                body: `${[data.category?.name, data.color?.name, sizeLabel(data)].filter(Boolean).join(' · ')}. Product details, prices and photos are managed in the admin dashboard and served to this store through its REST API.`,
               },
               {
                 title: 'Shipping & returns',

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { Trash2 } from 'lucide-react';
 
@@ -8,6 +8,7 @@ import Price from '@/components/ui/price';
 import QuantityStepper from '@/components/ui/quantity-stepper';
 import useCart, { type CartLine as Line } from '@/hooks/use-cart';
 import useUi from '@/hooks/use-ui';
+import { isOneSize } from '@/lib/catalog';
 import { cn } from '@/lib/utils';
 
 interface CartLineProps {
@@ -40,7 +41,7 @@ const CartLine: React.FC<CartLineProps> = ({ line, size = 'sm' }) => {
               {product.name}
             </Link>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              {[product.color?.name, product.size?.name].filter(Boolean).join(' · ')}
+              {[product.color?.name, isOneSize(product) ? null : product.size?.name].filter(Boolean).join(' · ')}
             </p>
           </div>
           <Price value={Number(product.price) * quantity} />
