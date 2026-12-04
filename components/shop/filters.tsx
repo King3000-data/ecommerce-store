@@ -21,8 +21,9 @@ interface FiltersProps extends FilterData {
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <fieldset className="border-b pb-6 pt-6 first:pt-0">
-    <legend className="mb-3 text-sm font-semibold">{title}</legend>
-    {children}
+    {/* A floated legend sits inside the padding like a normal heading instead of on the border. */}
+    <legend className="float-left mb-3 w-full text-sm font-semibold">{title}</legend>
+    <div className="clear-left">{children}</div>
   </fieldset>
 );
 
