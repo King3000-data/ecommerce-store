@@ -13,6 +13,7 @@ interface CategoryTilesProps {
 
 const CategoryTiles: React.FC<CategoryTilesProps> = ({ categories, counts, covers = {} }) => {
   if (categories.length === 0) return null;
+  const cover = (c: Category) => covers[c.id] ?? c.billboard?.imageUrl ?? '';
 
   return (
     <section className="space-y-6">
@@ -30,9 +31,9 @@ const CategoryTiles: React.FC<CategoryTilesProps> = ({ categories, counts, cover
             }`}
             style={{ animationDelay: `${i * 80}ms` }}
           >
-            {(covers[c.id] ?? c.billboard?.imageUrl) && (
+            {cover(c) && (
               <Image
-                src={covers[c.id] ?? c.billboard.imageUrl}
+                src={cover(c)}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
